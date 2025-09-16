@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuaEntrada - Sistema de Eventos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">SuaEntrada</h1>
+            <nav class="nav" id="nav">
+                <button class="nav-item" onclick="showSection('login')">Login</button>
+                <button class="nav-item" onclick="showSection('register')">Cadastrar</button>
+                <button class="nav-item" onclick="showSection('eventos')">Eventos</button>
+                <button class="nav-item" onclick="showSection('create-event')">Criar Evento</button>
+                <button class="nav-item" onclick="showSection('inscricoes')">Minhas Inscrições</button>
+                <button class="nav-item logout-btn" onclick="logout()" style="display: none;">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Login Section -->
+            <section id="login-section" class="section active">
+                <div class="form-container">
+                    <h2>Login</h2>
+                    <form id="login-form" class="form">
+                        <div class="form-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Senha:</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Entrar</button>
+                    </form>
+                    <div id="login-message" class="message"></div>
+                </div>
+            </section>
+
+            <!-- Register Section -->
+            <section id="register-section" class="section">
+                <div class="form-container">
+                    <h2>Cadastro de Usuário</h2>
+                    <form id="register-form" class="form">
+                        <div class="form-group">
+                            <label for="register-name">Nome:</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Senha:</label>
+                            <input type="password" id="register-password" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Cadastrar</button>
+                    </form>
+                    <div id="register-message" class="message"></div>
+                </div>
+            </section>
+
+            <!-- Eventos Section -->
+            <section id="eventos-section" class="section">
+                <div class="section-header">
+                    <h2>Eventos Disponíveis</h2>
+                    <button onclick="loadEventos()" class="btn btn-secondary">Atualizar</button>
+                </div>
+                <div id="eventos-list" class="events-grid"></div>
+            </section>
+
+            <!-- Create Event Section -->
+            <section id="create-event-section" class="section">
+                <div class="form-container">
+                    <h2>Criar Novo Evento</h2>
+                    <form id="create-event-form" class="form">
+                        <div class="form-group">
+                            <label for="event-title">Título:</label>
+                            <input type="text" id="event-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-description">Descrição:</label>
+                            <textarea id="event-description" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="event-date">Data:</label>
+                                <input type="date" id="event-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="event-time">Horário:</label>
+                                <input type="time" id="event-time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-location">Local:</label>
+                            <input type="text" id="event-location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-capacity">Vagas Totais:</label>
+                            <input type="number" id="event-capacity" required min="100">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Criar Evento</button>
+                    </form>
+                    <div id="create-event-message" class="message"></div>
+                </div>
+            </section>
+
+            <!-- Inscrições Section -->
+            <section id="inscricoes-section" class="section">
+                <div class="section-header">
+                    <h2>Minhas Inscrições</h2>
+                    <button onclick="loadInscricoes()" class="btn btn-secondary">Atualizar</button>
+                </div>
+                <div id="inscricoes-list" class="subscriptions-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
